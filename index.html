@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Attendance Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    body {
+    font-family: Arial, sans-serif;
+    background: url("students.jpg") center center / cover fixed no-repeat !important;
+    margin: 0;
+    padding: 15px;
+    color: #222;
+}
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+header {
+    background: #1f3c88;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+.section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+h2 {
+    color: #1f3c88;
+    margin-top: 0;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.dashboard-card {
+    background: #eef2ff;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.dashboard-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.dashboard-card p {
+    color: #1f3c88;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 13px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+button {
+    background: #1f3c88;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #142b68;
+}
+
+.delete-btn {
+    background: #dc3545;
+    padding: 8px;
+    margin: 0;
+}
+
+.edit-btn {
+    background: #198754;
+    padding: 8px;
+    margin: 0;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.history-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.history-actions button {
+    width: auto;
+}
+
+.quick-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    min-width: 550px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #1f3c88;
+    color: white;
+}
+
+td input, td select {
+    margin: 0;
+    min-width: 85px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.result {
+    background: #eef2ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+    line-height: 1.8;
+}
+
+.small-note {
+    color: #666;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    .section {
+        padding: 15px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-card {
+        padding: 14px 8px;
+    }
+
+    .dashboard-card p {
+        font-size: 22px;
+    }
+
+    .quick-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Student Attendance Calculator</h1>
+    <p>Manage your daily and monthly attendance easily.</p>
+</header>
+
+<!-- DASHBOARD -->
+<div class="section" id="dashboardSection">
+    <h2>Dashboard</h2>
+
+    <div class="dashboard">
+        <div class="dashboard-card">
+            <h3>Days Recorded</h3>
+            <p id="dashboardDays">0</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Overall Attendance</h3>
+            <p id="dashboardPercentage">0%</p>
+        </div>
+    </div>
+
+    <h3>Quick Access</h3>
+
+    <div class="quick-buttons">
+        <button onclick="goToSection('dailySection')">
+            Daily Attendance
+        </button>
+
+        <button onclick="goToSection('monthlySection')">
+            Monthly Attendance
+        </button>
+
+        <button onclick="goToSection('timetableSection')">
+            Timetable
+        </button>
+    </div>
+</div>
+
+<!-- DAILY ATTENDANCE -->
+<div class="section" id="dailySection">
+    <h2>Daily Attendance</h2>
+
+    <label>Select Date</label>
+    <input type="date" id="dailyDate">
+
+    <label>Attendance Status</label>
+    <select id="dailyStatus">
+        <option value="present">Full Day Present</option>
+        <option value="morning">Morning Only</option>
+        <option value="afternoon">Afternoon Only</option>
+        <option value="absent">Absent</option>
+    </select>
+
+    <button onclick="saveDailyAttendance()">Save Attendance</button>
+
+    <div id="dailyMessage"></div>
+
+    <h3>Attendance History</h3>
+    <div id="dailyHistory"></div>
+
+    <div class="result" id="dailyTotal">
+        Total attendance: 0%
+    </div>
+</div>
+
+<!-- MONTHLY ATTENDANCE -->
+<div class="section" id="monthlySection">
+    <h2>Monthly Attendance</h2>
+
+    <label>Select Month</label>
+    <input type="month" id="attendanceMonth">
+
+    <button onclick="generateMonthlyCalendar()">Load Month</button>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="monthlyCalendar"></tbody>
+        </table>
+    </div>
+
+    <div class="result" id="monthlyResult">
+        Select a month to view attendance.
+    </div>
+</div>
+
+<!-- TIMETABLE -->
+<div class="section" id="timetableSection">
+    <h2>Weekly Timetable</h2>
+    <p class="small-note">
+        Enter your subjects. Your timetable is saved automatically.
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Period 1</th>
+                    <th>Period 2</th>
+                    <th>Period 3</th>
+                    <th>Period 4</th>
+                    <th>Period 5</th>
+                    <th>Period 6</th>
+                    <th>Period 7</th>
+                </tr>
+            </thead>
+            <tbody id="timetableBody"></tbody>
+        </table>
+    </div>
+
+    <p id="timetableMessage" class="small-note"></p>
+</div>
+
+<!-- BACKUP -->
+<div class="section">
+    <h2>Data Backup</h2>
+    <p class="small-note">
+        Download a backup of your attendance and timetable data.
+    </p>
+
+    <button onclick="downloadBackup()">Download Backup</button>
+
+    <label>Restore from Backup</label>
+    <input type="file" id="backupFile" accept=".json">
+
+    <button onclick="restoreBackup()">Restore Backup</button>
+</div>
+
+</div>
+
+<script>
+const DAILY_KEY = "dailyAttendance";
+const MONTHLY_KEY = "monthlyAttendance";
+const TIMETABLE_KEY = "studentTimetable";
+
+function readStorage(key, fallback) {
+    try {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
+    } catch (error) {
+        console.error("Storage reading error:", error);
+        return fallback;
+    }
+}
+
+function saveStorage(key, data) {
+    try {
+        localStorage.setItem(key, JSON.stringify(data));
+        return true;
+    } catch (error) {
+        alert("Unable to save data. Please check your browser storage.");
+        console.error(error);
+        return false;
+    }
+}
+
+function goToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* DAILY ATTENDANCE */
+
+function getDailyRecords() {
+    const records = readStorage(DAILY_KEY, []);
+    return Array.isArray(records) ? records : [];
+}
+
+function saveDailyAttendance() {
+    const date = document.getElementById("dailyDate").value;
+    const status = document.getElementById("dailyStatus").value;
+
+    if (!date) {
+        alert("Please select a date.");
+        return;
+    }
+
+    let records = getDailyRecords();
+
+    const existingIndex = records.findIndex(item => item.date === date);
+
+    const record = {
+        date: date,
+        status: status
+    };
+
+    if (existingIndex >= 0) {
+        records[existingIndex] = record;
+    } else {
+        records.push(record);
+    }
+
+    records.sort((a, b) => a.date.localeCompare(b.date));
+
+    if (!saveStorage(DAILY_KEY, records)) return;
+
+    document.getElementById("dailyMessage").textContent =
+        "Attendance saved successfully!";
+
+    showDailyHistory();
+    updateDashboard();
+}
+
+function showDailyHistory() {
+    const history = document.getElementById("dailyHistory");
+    const records = getDailyRecords();
+
+    history.innerHTML = "";
+
+    if (records.length === 0) {
+        history.innerHTML = "<p>No attendance records found.</p>";
+        return;
+    }
+
+    records.forEach(record => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const details = document.createElement("span");
+        details.textContent =
+            record.date + " - " + getStatusName(record.status);
+
+        const actions = document.createElement("div");
+        actions.className = "history-actions";
+
+        const editButton = document.createElement("button");
+        editButton.className = "edit-btn";
+        editButton.textContent = "Edit";
+        editButton.onclick = function() {
+            document.getElementById("dailyDate").value = record.date;
+            document.getElementById("dailyStatus").value = record.status;
+            goToSection("dailySection");
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+        deleteButton.onclick = function() {
+            deleteDailyRecord(record.date);
+        };
+
+        actions.appendChild(editButton);
+        actions.appendChild(deleteButton);
+
+        item.appendChild(details);
+        item.appendChild(actions);
+        history.appendChild(item);
+    });
+
+    calculateDailyTotal();
+}
+
+function getStatusName(status) {
+    const names = {
+        present: "Full Day Present",
+        morning: "Morning Only",
+        afternoon: "Afternoon Only",
+        absent: "Absent"
+    };
+
+    return names[status] || status;
+}
+
+function getAttendanceValue(status) {
+    if (status === "present") return 1;
+    if (status === "morning" || status === "afternoon") return 0.5;
+    return 0;
+}
+
+function calculateDailyTotal() {
+    const records = getDailyRecords();
+
+    const total = records.reduce((sum, record) => {
+        return sum + getAttendanceValue(record.status);
+    }, 0);
+
+    const percentage = records.length
+        ? (total / records.length) * 100
+        : 0;
+
+    document.getElementById("dailyTotal").textContent =
+        "Attendance: " + percentage.toFixed(2) + "% (" +
+        total.toFixed(1) + " attended day-equivalents out of " +
+        records.length + " recorded days)";
+}
+
+function deleteDailyRecord(date) {
+    if (!confirm("Are you sure you want to delete this record?")) {
+        return;
+    }
+
+    const records = getDailyRecords().filter(item => item.date !== date);
+
+    if (!saveStorage(DAILY_KEY, records)) return;
+
+    showDailyHistory();
+    updateDashboard();
+}
+
+/* DASHBOARD */
+
+function updateDashboard() {
+    const records = getDailyRecords();
+
+    const attended = records.reduce((sum, record) => {
+        return sum + getAttendanceValue(record.status);
+    }, 0);
+
+    const percentage = records.length
+        ? (attended / records.length) * 100
+        : 0;
+
+    document.getElementById("dashboardDays").textContent =
+        records.length;
+
+    document.getElementById("dashboardPercentage").textContent =
+        percentage.toFixed(1) + "%";
+}
+
+/* MONTHLY ATTENDANCE */
+
+function getMonthlyData() {
+    return readStorage(MONTHLY_KEY, {});
+}
+
+function generateMonthlyCalendar() {
+    const month = document.getElementById("attendanceMonth").value;
+
+    if (!month) {
+        alert("Please select a month.");
+        return;
+    }
+
+    const parts = month.split("-");
+    const year = Number(parts[0]);
+    const monthNumber = Number(parts[1]);
+
+    const days = new Date(year, monthNumber, 0).getDate();
+    const calendar = document.getElementById("monthlyCalendar");
+
+    calendar.innerHTML = "";
+
+    const savedData = getMonthlyData();
+
+    for (let day = 1; day <= days; day++) {
+        const date = year + "-" + String(monthNumber).padStart(2, "0") +
+            "-" + String(day).padStart(2, "0");
+
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = date;
+
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select");
+
+        const options = [
+            ["unmarked", "Select Status"],
+            ["present", "Full Day Present"],
+            ["morning", "Morning Only"],
+            ["afternoon", "Afternoon Only"],
+            ["absent", "Absent"],
+            ["holiday", "Holiday"]
+        ];
+
+        options.forEach(option => {
+            const element = document.createElement("option");
+            element.value = option[0];
+            element.textContent = option[1];
+            select.appendChild(element);
+        });
+
+        select.value = savedData[date] || "unmarked";
+
+        select.addEventListener("change", function() {
+            const allData = getMonthlyData();
+            allData[date] = select.value;
+
+            if (saveStorage(MONTHLY_KEY, allData)) {
+                calculateMonthlyTotal();
+            }
+        });
+
+        statusCell.appendChild(select);
+        row.appendChild(dateCell);
+        row.appendChild(statusCell);
+        calendar.appendChild(row);
+    }
+
+    calculateMonthlyTotal();
+}
+
+function calculateMonthlyTotal() {
+    const month = document.getElementById("attendanceMonth").value;
+
+    if (!month) return;
+
+    const parts = month.split("-");
+    const year = Number(parts[0]);
+    const monthNumber = Number(parts[1]);
+    const days = new Date(year, monthNumber, 0).getDate();
+
+    const data = getMonthlyData();
+
+    let attended = 0;
+    let workingDays = 0;
+    let unmarked = 0;
+
+    for (let day = 1; day <= days; day++) {
+        const date = year + "-" + String(monthNumber).padStart(2, "0") +
+            "-" + String(day).padStart(2, "0");
+
+        const status = data[date] || "unmarked";
+
+        if (status === "holiday") continue;
+
+        if (status === "unmarked") {
+            unmarked++;
+            continue;
+        }
+
+        workingDays++;
+        attended += getAttendanceValue(status);
+    }
+
+    const percentage = workingDays
+        ? (attended / workingDays) * 100
+        : 0;
+
+    document.getElementById("monthlyResult").textContent =
+        "Attendance: " + percentage.toFixed(2) + "% | " +
+        "Attended: " + attended.toFixed(1) + " day-equivalents | " +
+        "Recorded working days: " + workingDays +
+        " | Unmarked days: " + unmarked;
+}
+
+/* TIMETABLE */
+
+function createTimetable() {
+    const days = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday"
+    ];
+
+    const body = document.getElementById("timetableBody");
+    const saved = readStorage(TIMETABLE_KEY, {});
+
+    body.innerHTML = "";
+
+    days.forEach(day => {
+        const row = document.createElement("tr");
+
+        const dayCell = document.createElement("th");
+        dayCell.textContent = day;
+        row.appendChild(dayCell);
+
+        for (let period = 1; period <= 7; period++) {
+            const cell = document.createElement("td");
+            const input = document.createElement("input");
+
+            input.type = "text";
+            input.placeholder = "Subject";
+            input.value = saved[day]?.[period] || "";
+
+            input.addEventListener("input", function() {
+                const timetable = readStorage(TIMETABLE_KEY, {});
+
+                if (!timetable[day]) {
+                    timetable[day] = {};
+                }
+
+                timetable[day][period] = input.value;
+
+                if (saveStorage(TIMETABLE_KEY, timetable)) {
+                    document.getElementById("timetableMessage").textContent =
+                        "Timetable saved automatically.";
+                }
+            });
+
+            cell.appendChild(input);
+            row.appendChild(cell);
+        }
+
+        body.appendChild(row);
+    });
+}
+
+/* BACKUP AND RESTORE */
+
+function downloadBackup() {
+    const backup = {
+        dailyAttendance: getDailyRecords(),
+        monthlyAttendance: getMonthlyData(),
+        studentTimetable: readStorage(TIMETABLE_KEY, {})
+    };
+
+    const file = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "attendance-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+function restoreBackup() {
+    const input = document.getElementById("backupFile");
+    const file = input.files[0];
+
+    if (!file) {
+        alert("Please select a backup JSON file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        try {
+            const backup = JSON.parse(event.target.result);
+
+            if (
+                !backup ||
+                !Array.isArray(backup.dailyAttendance) ||
+                !backup.monthlyAttendance ||
+                typeof backup.monthlyAttendance !== "object" ||
+                Array.isArray(backup.monthlyAttendance) ||
+                !backup.studentTimetable ||
+                typeof backup.studentTimetable !== "object" ||
+                Array.isArray(backup.studentTimetable)
+            ) {
+                throw new Error("Invalid backup format.");
+            }
+
+            if (!confirm("Restore backup? Current saved data will be replaced.")) {
+                return;
+            }
+
+            if (
+                !saveStorage(DAILY_KEY, backup.dailyAttendance) ||
+                !saveStorage(MONTHLY_KEY, backup.monthlyAttendance) ||
+                !saveStorage(TIMETABLE_KEY, backup.studentTimetable)
+            ) {
+                return;
+            }
+
+            showDailyHistory();
+            updateDashboard();
+            createTimetable();
+
+            alert("Backup restored successfully!");
+
+        } catch (error) {
+            alert("Invalid backup file. Please select a valid attendance backup.");
+            console.error(error);
+        }
+    };
+
+    reader.readAsText(file);
+}
+
+/* START WEBSITE */
+
+function initializeWebsite() {
+    const today = new Date();
+    const todayString =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    document.getElementById("dailyDate").value = todayString;
+
+    document.getElementById("attendanceMonth").value =
+        todayString.slice(0, 7);
+
+    showDailyHistory();
+    updateDashboard();
+    createTimetable();
+    generateMonthlyCalendar();
+}
+
+initializeWebsite();
+</script>
+
+</body>
+</html>

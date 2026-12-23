@@ -1,0 +1,294 @@
+body {
+   body {
+    font-family: Arial, sans-serif;
+    background-image: url("students.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    text-align: center;
+    padding-top: 50px;
+}
+}
+
+h1 {
+    color: #1f2937;
+}
+
+p {
+    font-size: 18px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+#result {
+    color: #16a34a;
+    margin-top: 20px;
+}
+.container {
+    font-family: Arial, sans-serif;
+    background-color: #dbeafe;
+    texe-align: center;
+    padding: 50px;
+}
+/* COLLEGE DASHBOARD */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 16px;
+}
+
+body {
+    padding: 10px;
+    text-align: left;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #163b82, #377dff);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    color: white;
+    text-align: left;
+    font-size: 27px;
+}
+
+.welcome-text {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 14px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 18px 14px;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card span {
+    font-size: 24px;
+}
+
+.dashboard-card p {
+    color: #65718a;
+    font-size: 13px;
+}
+
+.dashboard-card h2 {
+    margin: 8px 0 0;
+    font-size: 26px;
+}
+
+.dashboard-menu {
+    margin-top: 25px;
+}
+
+.menu-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.menu-buttons button {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    input {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* Website Background Image */
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.36),
+            rgba(255, 255, 255, 0.364)
+        ),
+        url("./students.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+/* Transparent Website Panels */
+
+.container {
+    background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.section {
+    background: rgba(255, 255, 255, 0.40) !important;
+}
+/* Make Dashboard Cards Transparent */
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.25) !important;
+    backdrop-filter: blur(3px);
+}
+
+/* Make Dashboard Sections More Transparent */
+
+.section {
+    background: rgba(255, 255, 255, 0.25) !important;
+}
+/* =================================
+   PROFESSIONAL GLASS DASHBOARD
+================================= */
+
+/* Main Website Container */
+.container {
+    background: rgba(255, 255, 255, 0.16) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Transparent Blue Header */
+header {
+    background: linear-gradient(
+        135deg,
+        rgba(31, 60, 136, 0.78),
+        rgba(37, 99, 235, 0.65)
+    ) !important;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+/* Header Text */
+header h1,
+header p {
+    color: white !important;
+}
+
+/* Transparent Sections */
+.section {
+    background: rgba(255, 255, 255, 0.28) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.30) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 18px;
+}
+
+/* Modern Blue Buttons */
+button {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    ) !important;
+
+    color: white !important;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* Button Hover */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Input Fields */
+input,
+select,
+textarea {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 9px;
+    padding: 10px;
+}
+
+/* Section Headings */
+.section h2,
+.section h3 {
+    color: #173568;
+    font-weight: 700;
+}
+
+/* Smooth Appearance */
+* {
+    transition: background-color 0.2s ease;
+}
