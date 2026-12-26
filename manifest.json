@@ -1,0 +1,19 @@
+{
+  "name": "Student Attendance Calculator",
+  "short_name": "Attendance",
+  "description": "Student Attendance Calculator for B.Tech and degree students",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f7",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+        "src": "./icon-512.png",
+        "sizes": "512*512",
+        "type": "image/png",
+        "purpose": "any"
+    }
+  ]
+}
